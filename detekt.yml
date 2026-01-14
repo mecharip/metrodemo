@@ -1,0 +1,200 @@
+# Look here for all the available rules, their config, etc.
+# https://github.com/detekt/detekt/blob/v1.23.8/detekt-core/src/main/resources/default-detekt-config.yml
+# https://mrmans0n.github.io/compose-rules/rules/
+# https://github.com/Faire/faire-detekt-rules
+
+config:
+  warningsAsErrors: true
+
+style:
+  ReturnCount: # In general I agree with the rule, but it does get triggered on guards even though they're excluded
+    max: 6
+    excludeGuardClauses: true
+  LoopWithTooManyJumpStatements:
+    maxJumpCount: 3
+  ThrowsCount:
+    excludeGuardClauses: true
+    max: 4
+  MagicNumber:
+    active: false # Triggers on http codes, array index access, take(1), compose etc.
+  UnusedPrivateMember:
+    ignoreAnnotated:
+      - "PreviewScreens" # Composable Previews should not count
+      - "Preview"
+  UseOrEmpty:
+    active: false
+  DestructuringDeclarationWithTooManyEntries:
+    active: false # Due to combine operator, see tm/DashboardViewModel; see if combine could take a function
+  MaxLineLength:
+    active: false # Will be formatter's job
+  NewLineAtEndOfFile: # Will be formatter's job
+    active: false
+  ForbiddenComment: # To allow for comments with TODO
+    active: true
+    comments:
+      - reason: "Forbidden FIXME todo marker in comment, please fix the problem."
+        value: "FIXME:"
+      - reason: "Forbidden STOPSHIP todo marker in comment, please address the problem before shipping the code."
+        value: "STOPSHIP:"
+    allowedPatterns: ""
+  UnnecessaryAbstractClass: # Disagree
+    active: false
+  UseIfInsteadOfWhen: # Reconsider, add later
+    active: false
+
+complexity:
+  CyclomaticComplexMethod: # Obsolete, CognitiveComplexMethod is the modern successor
+    active: false
+  CognitiveComplexMethod:
+    active: true
+    threshold: 17
+    ignoreAnnotated:
+      - "Composable"
+  ComplexCondition:
+    threshold: 5
+  LongParameterList: # Reconsider, ServiceDao mapper .. but it's true the table is too big
+    constructorThreshold: 35
+    functionThreshold: 35
+  LongMethod:
+    active: false # To allow for Scoped.setup which is basically DSL
+  LargeClass:
+    excludes:
+      [ "**/test/**" ]
+  TooManyFunctions: # Number of functions is not really the problem, look at ReviewInputStatusMessageMappers.kt for example
+    active: false
+
+formatting: # Will be formatter's job, but this does check for unused imports etc, so few uncontroversial bits are kept
+  FinalNewline:
+    active: false
+  MaximumLineLength:
+    active: false
+  Wrapping:
+    active: false
+  Indentation:
+    active: false
+  ChainWrapping:
+    active: false
+  ArgumentListWrapping:
+    active: false
+  Filename:
+    active: false
+  PropertyWrapping:
+    active: false
+  CommentWrapping:
+    active: false
+
+naming:
+  FunctionNaming:
+    functionPattern: "[a-zA-Z][a-zA-Z0-9]*" # Due to Mapper, Dummy, Database
+  NoNameShadowing: # Reconsider
+    active: false
+
+potential-bugs:
+  UnsafeCallOnNullableType: # `!!` is fine
+    active: false
+  UnreachableCode: # Gives false positives
+    active: false
+  ElseCaseInsteadOfExhaustiveWhen: # Reconsider, add later, team wants it
+    active: false
+  CastToNullableType:
+    active: true
+  NullCheckOnMutableProperty:
+    active: true
+  PropertyUsedBeforeDeclaration:
+    active: false
+
+exceptions:
+  TooGenericExceptionCaught: # Reconsider
+    active: false
+  InstanceOfCheckForException:
+    active: true
+  SwallowedException:
+    active: true
+
+empty-blocks:
+  EmptyFunctionBlock:
+    active: true
+
+coroutines:
+  GlobalCoroutineUsage:
+    active: true
+  SuspendFunSwallowedCancellation: # Protects only against runCatching
+    active: true
+  SuspendFunWithCoroutineScopeReceiver:
+    active: true
+
+performance:
+  UnnecessaryPartOfBinaryExpression:
+    active: true
+
+Compose:
+  ModifierMissing: # Reconsider
+    active: false
+  ModifierWithoutDefault:
+    active: false
+  ComposableParamOrder: # Reconsider (has to do with Modifier ordering)
+    active: false
+  LambdaParameterEventTrailing: # Reconsider (has to do with Modifier ordering)
+    active: false
+  LambdaParameterInRestartableEffect:
+    active: true
+
+FaireRuleSet:
+  active: true
+  AlwaysUseIsTrueOrIsFalse:
+    active: false
+  DoNotAccessVisibleForTesting:
+    active: true
+    excludes: [ "**/*Test.kt" ]
+  DoNotSplitByRegex:
+    active: false
+  DoNotUseDirectReceiverReferenceInsideWith:
+    active: true
+  DoNotUseHasSizeForEmptyListInAssert:
+    active: true
+    autoCorrect: true
+  DoNotUseIsEqualToWhenArgumentIsOne:
+    active: false
+  DoNotUseIsEqualToWhenArgumentIsZero:
+    active: false
+  DoNotUsePropertyAccessInAssert:
+    active: true
+    autoCorrect: true
+  DoNotUseSingleOnFilter:
+    active: true
+    autoCorrect: true
+  DoNotUseSizePropertyInAssert:
+    active: true
+  GetOrDefaultShouldBeReplacedWithGetOrElse:
+    active: true
+  NoDuplicateKeysInMapOf:
+    active: true
+  NoExtensionFunctionOnNullableReceiver:
+    active: true
+  NoNonPrivateGlobalVariables:
+    active: false
+  NoNullableLambdaWithDefaultNull:
+    active: false
+  NoPairWithAmbiguousTypes:
+    active: false
+  PreferIgnoreCase:
+    active: false
+  ReturnValueOfLetMustBeUsed: # Reconsider, have discussion on this one
+    active: false
+  UseEntriesInsteadOfValuesOnEnum:
+    active: true
+    autoCorrect: false
+  UseFirstOrNullInsteadOfFind:
+    active: true
+    autoCorrect: true
+  UseMapNotNullInsteadOfFilterNotNull:
+    active: true
+    autoCorrect: true
+  UseOfCollectionInsteadOfEmptyCollection:
+    active: false
+  UseSetInsteadOfListToSet:
+    active: true
+
+o2:
+  FileMaxLinesCount:
+    maxLines: 750
