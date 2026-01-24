@@ -1,16 +1,14 @@
 package com.mecharip.metrodemo
 
 import android.content.Context
-import dev.zacsweers.metro.AppScope
-import dev.zacsweers.metro.ContributesTo
-import dev.zacsweers.metro.DependencyGraph
-import dev.zacsweers.metro.GraphExtension
-import dev.zacsweers.metro.Provides
 import com.mecharip.base.PluggableGraph
 import com.mecharip.base.UserScope
+import dev.zacsweers.metro.*
 
 @DependencyGraph(AppScope::class)
 interface AppGraph : PluggableGraph {
+    val processors: Set<Processor<*>>
+
     @DependencyGraph.Factory
     interface Factory {
         fun create(@Provides context: Context): AppGraph
