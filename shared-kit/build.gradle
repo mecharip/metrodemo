@@ -1,0 +1,26 @@
+plugins {
+    alias libs.plugins.kotlin.multiplatform
+    alias libs.plugins.metro
+}
+
+kotlin {
+    jvm {
+        compilations.configureEach {
+            compilerOptions {
+                jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
+            }
+        }
+    }
+
+    iosSimulatorArm64 {
+        binaries {
+            framework()
+        }
+    }
+
+    sourceSets {
+        commonMain.dependencies {
+            implementation project(":base")
+        }
+    }
+}
