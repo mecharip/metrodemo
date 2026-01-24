@@ -9,6 +9,9 @@ import dev.zacsweers.metro.binding
 @ContributesBinding(AppScope::class, binding<com.mecharip.sharedkit.Foo>())
 @ContributesBinding(AppScope::class, binding<com.mecharip.base.Foo>())
 class FooImpl constructor() : Foo {
+    override fun bar() {
+    }
+
     override fun foo() {
     }
 }
