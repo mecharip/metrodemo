@@ -55,7 +55,7 @@ interface UserGraph : PluggableGraph {
             @Provides userId: String,
 //            @Provides customerId: CustomerId?,
 //            @Provides paymentTier: PaymentTier?
-            @Includes payingCustomerGraph: PayingCustomerGraph?
+            @Includes payingCustomerGraph: PayingCustomerGraph
         ): UserGraph
     }
 }

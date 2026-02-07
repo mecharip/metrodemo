@@ -35,8 +35,8 @@ class HttpClient(
 @Inject
 class Inventory(
     @param:QualifierFor(UserScope::class) private val httpClient: HttpClient,
-    private val paymentTier: PaymentTier?,
-    private val customerId: CustomerId?
+    private val paymentTier: PaymentTier,
+    private val customerId: CustomerId
 ) {
     override fun toString(): String {
         return "Inventory(httpClient=$httpClient, paymentTier=$paymentTier, customerId=$customerId)"
