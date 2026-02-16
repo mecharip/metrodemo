@@ -5,7 +5,7 @@ import dev.zacsweers.metro.BindingContainer
 import dev.zacsweers.metro.DependencyGraph
 import dev.zacsweers.metro.Provides
 import dev.zacsweers.metro.createDynamicGraphFactory
-import com.mecharip.base.PluggableGraph
+import com.mecharip.base.Graph
 import kotlin.test.Test
 import kotlin.test.assertNotNull
 
@@ -19,7 +19,7 @@ class ReproTest {
 }
 
 @DependencyGraph(AppScope::class)
-interface TestAppGraph : PluggableGraph {
+interface TestAppGraph : Graph {
     val fooRepository: FooRepository
 
     @DependencyGraph.Factory

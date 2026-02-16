@@ -4,7 +4,6 @@ import dev.zacsweers.metro.AppScope
 import dev.zacsweers.metro.ContributesTo
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.Provides
-import dev.zacsweers.metro.SingleIn
 
 @ContributesTo(AppScope::class)
 interface HttpClientProvider {
@@ -35,16 +34,10 @@ class HttpClient(
 @Inject
 class Inventory(
     @param:QualifierFor(UserScope::class) private val httpClient: HttpClient,
-    private val paymentTier: PaymentTier,
-    private val customerId: CustomerId
 ) {
     override fun toString(): String {
-        return "Inventory(httpClient=$httpClient, paymentTier=$paymentTier, customerId=$customerId)"
+        return "Inventory(httpClient=$httpClient)"
     }
 }
-
-@SingleIn(PayingCustomerScope::class)
-@Inject
-class PaymentTier
 
 data class CustomerId(val value: String)

@@ -3,11 +3,11 @@ package com.mecharip.base
 import kotlin.reflect.KClass
 
 object Graphs {
-    private val _graphs = mutableListOf<PluggableGraph>()
-    val allGraphs: List<PluggableGraph>
+    private val _graphs = mutableListOf<Graph>()
+    val allGraphs: List<Graph>
         get() = _graphs
 
-    fun add(graph: PluggableGraph) {
+    fun add(graph: Graph) {
         _graphs += graph
     }
 
