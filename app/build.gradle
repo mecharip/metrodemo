@@ -42,6 +42,10 @@ kotlin {
     }
 }
 
+metro {
+    generateContributionProviders = true
+}
+
 dependencies {
     implementation libs.androidx.navigation3.runtime
     implementation libs.androidx.navigation3.ui
