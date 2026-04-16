@@ -1,30 +1,33 @@
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+
 plugins {
-    alias libs.plugins.android.application
-    alias libs.plugins.kotlin.android
-    alias libs.plugins.kotlin.compose
-    alias libs.plugins.kotlin.powerAssert
-    alias libs.plugins.kotlinx.serialization
-    alias libs.plugins.kotlinx.kover
-    alias libs.plugins.metro
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlinx.serialization)
+    alias(libs.plugins.metro)
 }
 
 android {
     namespace "com.mecharip.metrodemo"
-    compileSdk = 36
+    compileSdk {
+        version = release(36)
+    }
 
     defaultConfig {
-        applicationId = "com.mecharip.metrodemo"
-        minSdk = 28
-        targetSdk = 36
-        versionCode = 1
-        versionName = "1.0"
+        applicationId "com.mecharip.metrodemo"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled = true
+            shrinkResources = true
+            signingConfig = signingConfigs.debug
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
     }
@@ -32,33 +35,10 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
 }
-
-tasks.withType(Test).configureEach {
-    useJUnitPlatform()
-}
-
-powerAssert {
-    functions = ["kotlin.assert"]
-    includedSourceSets = ["main"]
-}
-
-kover {
-    reports {
-        filters {
-            includes {
-                packages("com.mecharip")
-            }
-            excludes {
-                annotatedBy("androidx.compose.runtime.Composable")
-                annotatedBy("dev.zacsweers.metro.ContributesTo")
-                classes("*MetroFactory*")
-                classes("*MetroContribution*")
-            }
-        }
+kotlin {
+    compilerOptions {
+        jvmTarget.set(JvmTarget.JVM_17)
     }
 }
 
